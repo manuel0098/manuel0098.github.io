@@ -1,0 +1,370 @@
+
+/* Elimina márgenes y rellenos por defecto y unifica el modelo de caja */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Los campos de formulario heredan la fuente del documento */
+input, select, textarea, button {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* ---------- 2. ESTILOS GENERALES ---------- */
+
+/* Fuente base, fondo blanco y separación con el borde de la ventana */
+body {
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 16px;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 20px;
+}
+
+/* Título principal de la página, centrado */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Enlace del pie de página centrado */
+footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* ---------- 3. FORMULARIO 1: HOJA DE INSCRIPCIÓN ---------- */
+
+/* Primera sección: ancho fijo y centrada en la página */
+main section:nth-of-type(1) {
+    width: 520px;
+    margin: 0 auto 50px auto;
+}
+
+/* Título en Georgia, centrado, en mayúsculas y negrita */
+main section:nth-of-type(1) h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* Formulario centrado (para los botones del final) */
+main section:nth-of-type(1) form {
+    text-align: center;
+}
+
+/* Aspecto común de los tres recuadros: borde fino y texto a la izquierda */
+main section:nth-of-type(1) fieldset {
+    border: 1px solid #888888;
+    padding: 8px 10px 10px 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    text-align: left;
+}
+
+/* Leyendas con fondo blanco y borde fino, como en la referencia */
+main section:nth-of-type(1) legend {
+    background-color: #ffffff;
+    border: 1px solid #333333;
+    padding: 0 3px;
+    font-size: 12px;
+}
+
+/* Recuadro "Datos personales": fondo gris y rejilla de 3 columnas */
+main section:nth-of-type(1) fieldset:nth-of-type(1) {
+    background-color: #a9c4e0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 14px;
+    row-gap: 8px;
+}
+
+/* Cada campo apila la etiqueta encima de su control */
+main section:nth-of-type(1) fieldset:nth-of-type(1) p {
+    display: flex;
+    flex-direction: column;
+}
+
+/* El campo "Dirección" (7.º párrafo) ocupa dos columnas */
+main section:nth-of-type(1) fieldset:nth-of-type(1) p:nth-of-type(7) {
+    grid-column: span 2;
+}
+
+/* Cuadros de texto de los datos personales: fondo blanco, ancho completo */
+main section:nth-of-type(1) fieldset:nth-of-type(1) input {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    height: 20px;
+    width: 100%;
+}
+
+/* La fecha de nacimiento no necesita todo el ancho */
+main section:nth-of-type(1) fieldset:nth-of-type(1) input[type="date"] {
+    width: 115px;
+}
+
+/* El desplegable de provincia es estrecho */
+main section:nth-of-type(1) fieldset:nth-of-type(1) select {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    height: 20px;
+    width: 80px;
+}
+
+/* Recuadro "Forma de acceso": fondo color melocotón */
+main section:nth-of-type(1) fieldset:nth-of-type(2) {
+    background-color: #bfe3c8;
+    padding-top: 15px;
+}
+
+/* Opciones de acceso 2 a 6 sangradas, formando la escalera de la referencia */
+main section:nth-of-type(1) fieldset:nth-of-type(2) p:nth-of-type(n+2):nth-of-type(-n+6) {
+    margin-left: 25px;
+}
+
+/* Separación vertical entre las opciones de acceso */
+main section:nth-of-type(1) fieldset:nth-of-type(2) p {
+    margin: 2px 0;
+}
+
+/* Recuadro "Documentos adjuntados": fondo rosa apagado */
+main section:nth-of-type(1) fieldset:nth-of-type(3) {
+    background-color: #cdb8e6;
+}
+
+/* Fotocopia DNI y Certificado académico, uno junto al otro */
+main section:nth-of-type(1) fieldset:nth-of-type(3) p:nth-of-type(-n+2) {
+    display: inline-block;
+    margin-right: 12px;
+}
+
+/* Cuadros de texto dentro de las opciones: fondo blanco */
+main section:nth-of-type(1) fieldset:nth-of-type(n+2) input[type="text"] {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    height: 18px;
+    width: 170px;
+}
+
+/* Botones del formulario 1: gris claro con borde fino */
+main section:nth-of-type(1) button {
+    background-color: #efefef;
+    border: 1px solid #aaaaaa;
+    padding: 3px 6px;
+    margin-top: 6px;
+    font-family: Tahoma, "Trebuchet MS", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Efecto al pasar el ratón sobre los botones del formulario 1 */
+main section:nth-of-type(1) button:hover {
+    background-color: #dddddd;
+}
+
+/* ---------- 4. FORMULARIO 2: CUESTIONARIO ---------- */
+
+/* Segunda sección: ancho fijo y centrada en la página */
+main section:nth-of-type(2) {
+    width: 640px;
+    margin: 0 auto 40px auto;
+}
+
+/* Título en cursiva y negrita, dorado oscuro con sombra */
+main section:nth-of-type(2) h2 {
+    font-size: 20px;
+    font-style: italic;
+    font-weight: bold;
+    text-align: center;
+    color: #1f4e66;
+    text-shadow: 2px 2px 3px #a8dce8;
+    margin-bottom: 18px;
+}
+
+/* Formulario centrado (para los botones del final) */
+main section:nth-of-type(2) form {
+    text-align: center;
+}
+
+/* Recuadros: sin borde, esquinas redondeadas opuestas y sombra inferior */
+main section:nth-of-type(2) fieldset {
+    border: none;
+    border-radius: 50px 0 50px 0;
+    padding: 10px 15px 20px 15px;
+    margin-bottom: 30px;
+    box-shadow: 6px 12px 14px #8fd0e0;
+    display: flow-root;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Leyenda cursiva flotada a la derecha, como en la referencia */
+main section:nth-of-type(2) legend {
+    float: right;
+    font-size: 13px;
+    font-style: italic;
+    color: #12303f;
+    margin-bottom: 10px;
+}
+
+/* Recuadro "Datos personales": fondo marrón claro */
+main section:nth-of-type(2) fieldset:nth-of-type(1) {
+    background-color: #6fc1b5;
+}
+
+/* Recuadro "Otra información de interés": fondo naranja claro */
+main section:nth-of-type(2) fieldset:nth-of-type(2) {
+    background-color: #b7e0ef;
+}
+
+/* Los saltos de línea del HTML se ocultan; la separación la hace el CSS */
+main section:nth-of-type(2) br {
+    display: none;
+}
+
+/* Cada párrafo empieza debajo de la leyenda flotante */
+main section:nth-of-type(2) fieldset p {
+    clear: both;
+    margin: 3px 0;
+}
+
+/* Filas de datos personales: etiqueta a la izquierda y control a la derecha */
+main section:nth-of-type(2) fieldset:nth-of-type(1) p {
+    display: flex;
+    align-items: center;
+}
+
+/* Etiquetas con "for": negrita, alineadas a la derecha y de ancho fijo */
+main section:nth-of-type(2) fieldset:nth-of-type(1) label[for] {
+    display: inline-block;
+    width: 175px;
+    text-align: right;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* Estado civil y sexo (7.º y 8.º párrafo): texto en columna fija y radios en línea */
+main section:nth-of-type(2) fieldset:nth-of-type(1) p:nth-of-type(n+7) {
+    display: grid;
+    grid-template-columns: 175px repeat(4, max-content);
+    column-gap: 5px;
+    text-align: right;
+    font-weight: bold;
+}
+
+/* Las opciones de radio van en normal y alineadas a la izquierda */
+main section:nth-of-type(2) fieldset:nth-of-type(1) p:nth-of-type(n+7) label {
+    text-align: left;
+    font-weight: normal;
+    margin-right: 8px;
+}
+
+/* Cuadros de texto del formulario 2: fondo blanco */
+main section:nth-of-type(2) input[type="text"],
+main section:nth-of-type(2) input[type="email"],
+main section:nth-of-type(2) input[type="tel"],
+main section:nth-of-type(2) input[type="date"],
+main section:nth-of-type(2) select,
+main section:nth-of-type(2) textarea {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 2px 3px;
+}
+
+/* Nombre y domicilio: campos largos */
+main section:nth-of-type(2) #qnombre,
+main section:nth-of-type(2) #domicilio {
+    width: 320px;
+}
+
+/* Correo electrónico: ancho medio */
+main section:nth-of-type(2) #email {
+    width: 145px;
+}
+
+/* Teléfono: campo corto */
+main section:nth-of-type(2) #telefono {
+    width: 80px;
+}
+
+/* Marcador de posición en gris */
+main section:nth-of-type(2) ::placeholder {
+    color: #777777;
+}
+
+/* Componentes: etiqueta a la izquierda y lista alineada abajo a la derecha */
+main section:nth-of-type(2) fieldset:nth-of-type(2) p:nth-of-type(1) {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+/* Etiquetas de la segunda caja en negrita */
+main section:nth-of-type(2) fieldset:nth-of-type(2) label[for] {
+    font-weight: bold;
+}
+
+/* Lista múltiple de componentes con ancho reducido */
+main section:nth-of-type(2) #componentes {
+    width: 90px;
+}
+
+/* "Actividades favoritas:" en negrita y con separación superior */
+main section:nth-of-type(2) fieldset:nth-of-type(2) p:nth-of-type(2) {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Actividades en tres columnas */
+main section:nth-of-type(2) fieldset:nth-of-type(2) p:nth-of-type(3) {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    column-gap: 25px;
+    row-gap: 5px;
+}
+
+/* Motivo: etiqueta en su línea y área de texto debajo */
+main section:nth-of-type(2) fieldset:nth-of-type(2) p:nth-of-type(4) {
+    margin-top: 20px;
+}
+
+/* La etiqueta del motivo ocupa su propia línea */
+main section:nth-of-type(2) label[for="motivo"] {
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Área de texto casi a todo el ancho */
+main section:nth-of-type(2) #motivo {
+    width: 95%;
+}
+
+/* Película favorita: separación superior */
+main section:nth-of-type(2) fieldset:nth-of-type(2) p:nth-of-type(5) {
+    margin-top: 20px;
+}
+
+/* Botones marrones en forma de píldora con texto blanco en negrita */
+main section:nth-of-type(2) button {
+    background-color: #1f3a5f;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    width: 220px;
+    height: 32px;
+    margin: 0 2px;
+    font-family: Tahoma, "Trebuchet MS", sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Efecto al pasar el ratón sobre los botones marrones */
+main section:nth-of-type(2) button:hover {
+    background-color: #36588a;
+}
