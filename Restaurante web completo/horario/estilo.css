@@ -1,74 +1,145 @@
-table{
-    
+/* ==========================================================
+   ESTILOS DEL HORARIO DE CLASE
+   ========================================================== */
+
+/* ---------- 1. RESETEO DE ESTILOS ---------- */
+
+/* Quita márgenes y rellenos por defecto y unifica el modelo de cajas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-header{
-background-color: darkseagreen;
-color: aliceblue;
-padding: 1%;
+/* ---------- 2. ESTILOS GENERALES ---------- */
 
+/* Fuente Google Fonts y fondo claro */
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: #f8f6f4;
+    color: #2b2b2b;
 }
 
+/* Cabecera verde con texto centrado */
+header {
+    background-color: oklch(0.74 0.08 145);
+    color: #f0f8ff;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* Menú superior sin subrayado en los enlaces */
+nav {
+    background-color: rgb(48, 78, 78);
+    text-align: center;
+    padding: 0.8rem;
+}
+
+/* Enlaces del menú: claros y sin subrayado */
+nav a {
+    color: #f0f8ff;
+    text-decoration: none;
+}
+
+/* Contenedor principal centrado con padding y margen */
+main {
+    max-width: 70rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Nombre del alumno centrado sobre la tabla */
 h2 {
     background-color: rgb(48, 78, 78);
-    color: aliceblue;
-    padding: 2%;
+    color: #f0f8ff;
+    text-align: center;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
 }
 
-body{
-background-color: rgb(248, 246, 244);
- 
-}
-nav{
-background-color: darkslategrey;    
-}
+/* ---------- 3. TABLA DEL HORARIO ---------- */
 
-
-
-
+/* Tabla a todo el ancho con bordes colapsados */
 table {
     border-collapse: collapse;
     width: 100%;
 }
 
+/* Celdas con borde, relleno y texto centrado */
 th, td {
-    border: 1px solid #555;
-    padding: 8px;
+    border: 1px solid #555555;
+    padding: 0.6rem;
     text-align: center;
 }
 
+/* Cabecera de la tabla en verde oscuro */
+thead th {
+    background-color: rgb(48, 78, 78);
+    color: #f0f8ff;
+}
 
+/* Columna de horas en filas impares: blanco */
+tbody tr:nth-child(odd) th {
+    background-color: #ffffff;
+}
 
+/* Columna de horas en filas pares: verde muy claro */
+tbody tr:nth-child(even) th {
+    background-color: oklch(0.93 0.04 145);
+}
 
+/* Filas pares: las celdas de asignaturas se ven un poco más oscuras que las impares */
+tbody tr:nth-child(even) td {
+    filter: brightness(0.93);
+}
 
-.sistemas   { background-color: #f9c5c5; 
+/* Efecto hover: la fila entera se resalta al pasar el ratón */
+tbody tr:hover th {
+    background-color: oklch(0.82 0.1 90);
+}
 
-}  
+/* Efecto hover en las celdas de la fila: se oscurecen */
+tbody tr:hover td {
+    filter: brightness(0.8);
+}
 
-.seguridad  { background-color: #c5d8f9;
+/* ---------- 4. ASIGNATURAS (colores originales de cada celda) ---------- */
 
-}  
+/* Sistemas operativos en red */
+.sistemas   { background-color: #f9c5c5; }
 
-.optativa   { background-color: #e3c5f9; 
+/* Seguridad informática */
+.seguridad  { background-color: #c5d8f9; }
 
-} 
+/* Optativa */
+.optativa   { background-color: #e3c5f9; }
 
-.web        { background-color: floralwhite;
+/* Aplicaciones web */
+.web        { background-color: rgb(235, 181, 119); }
 
-} 
+/* Servicios en red */
+.servicios  { background-color: #c5f9d0; }
 
-.servicios  { background-color: #c5f9d0; 
+/* Inglés profesional */
+.ingles     { background-color: #ffd9a8; }
 
-}  
+/* Proyecto intermodular */
+.proyecto   { background-color: #b8f0f0; }
 
-.ingles     { background-color: #ffd9a8; 
+/* Itinerario personal */
+.itinerario { background-color: #f9c5e6; }
 
-}  
+/* ---------- 5. PIE ---------- */
 
-.proyecto   { background-color: #b8f0f0; 
+/* Pie centrado con el enlace sin subrayado */
+footer {
+    background-color: rgb(48, 78, 78);
+    text-align: center;
+    padding: 1rem;
+}
 
-}  
-
-.itinerario { background-color: #f9c5e6;
-
-}  
+/* Enlace del pie */
+footer a {
+    color: #f0f8ff;
+    text-decoration: none;
+}
